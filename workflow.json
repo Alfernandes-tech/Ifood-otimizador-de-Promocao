@@ -1,0 +1,107 @@
+{
+  "name": "Ifood - Otimizador de Promoções Diárias",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "80bf06b9-fbdb-4c60-ac02-13c31aa83aa9",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "agentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "ZPEt34x8D6jz9x9Q",
+          "cachedResultName": "Ifood - Otimizador de Promoções Diárias"
+        },
+        "message": "=Consulte as vendas do dia anterior e me diga qual item devemos colocar em promoção hoje no almoço.{{ $json['Readable date'] }}",
+        "advanced": {}
+      },
+      "type": "n8n-nodes-base.messageAnAgent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        -32
+      ],
+      "id": "f03cc4c2-4047-4535-8ebd-1acf850b9494",
+      "name": "Message an Agent"
+    },
+    {
+      "parameters": {
+        "chatId": "SEU_TELEGRAM_CHAT_ID",
+        "text": "=📅 Relatório do Almoço - {{ $now.setZone('America/Sao_Paulo').toFormat('dd/MM/yyyy') }}  {{ $json.text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        672,
+        0
+      ],
+      "id": "85d4effc-3567-4706-a843-98a378232172",
+      "name": "Send a text message",
+      "webhookId": "4f8f58ae-c27e-4eda-b144-a938c39f651a",
+      "credentials": {
+        "telegramApi": {
+          "id": "kafGhfE6hKfp4CWG",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Message an Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message an Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "ebbdf209-7a45-407b-a488-667d317f9e22",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "cf0d34b0d2c5930ce84a9860022847eb709d335f537f4d3c2657503dd1fa4029"
+  },
+  "nodeGroups": [],
+  "id": "M1ad11WmiXGC7B8p",
+  "tags": []
+}
